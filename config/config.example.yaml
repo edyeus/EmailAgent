@@ -1,0 +1,90 @@
+# Email Agent Configuration Example
+# Copy this file to ~/.emailagent/config.yaml and customize as needed
+
+# How often to check for new emails (in seconds)
+# Minimum: 30 seconds (to avoid excessive API calls)
+# Recommended: 120 seconds (2 minutes) for normal use
+poll_interval_seconds: 120
+
+# Ollama LLM Configuration
+ollama:
+  # Model to use for classification and reply generation
+  # Must be pulled first: ollama pull mistral:7b
+  # Alternatives: mistral:7b-instruct, llama2:7b, etc.
+  model: "mistral:7b"
+
+  # Ollama API URL (default is local installation)
+  api_url: "http://localhost:11434"
+
+  # Request timeout in seconds
+  # Increase if your hardware is slow or model is large
+  timeout_seconds: 30
+
+# Gmail API Configuration
+gmail:
+  # Path to OAuth 2.0 credentials JSON from Google Cloud Console
+  # Download from: https://console.cloud.google.com/apis/credentials
+  credentials_path: "~/.emailagent/credentials.json"
+
+  # Path where OAuth tokens will be stored (auto-generated on first run)
+  token_path: "~/.emailagent/token.json"
+
+  # No need to modify scopes unless you know what you're doing
+  # scopes:
+  #   - "https://www.googleapis.com/auth/gmail.modify"
+  #   - "https://www.googleapis.com/auth/gmail.compose"
+
+# Desktop Notification Configuration
+notifications:
+  # Enable or disable desktop notifications
+  enabled: true
+
+  # If true, you'll be notified for ALL "Needs Reply" emails
+  # If false, you'll only be notified for high-priority categories:
+  #   - Approval Needed
+  #   - Deadline/Task Assigned
+  #   - Meeting Request
+  #   - Bill to Pay
+  notify_on_needs_reply: false
+
+  # Maximum notifications per minute (to prevent spam)
+  # If exceeded, notifications are silently skipped
+  rate_limit_per_minute: 5
+
+# Logging Configuration
+logging:
+  # Log level: DEBUG, INFO, WARNING, ERROR, CRITICAL
+  # Use DEBUG for troubleshooting, INFO for normal operation
+  level: "INFO"
+
+  # Path to log file (will be created automatically)
+  file_path: "~/.emailagent/agent.log"
+
+  # Maximum log file size before rotation (in bytes)
+  # Default: 10MB (10485760 bytes)
+  max_bytes: 10485760
+
+  # Number of rotated log files to keep
+  # Total disk usage: max_bytes * (backup_count + 1)
+  backup_count: 5
+
+# Advanced Configuration (modify with caution)
+advanced:
+  # If true, process ALL existing unread emails on first startup
+  # If false, only process NEW emails that arrive after daemon starts
+  # WARNING: Setting to true may process hundreds of emails at once
+  process_existing_unread_on_startup: false
+
+  # Maximum number of emails to process in a single cycle
+  # Prevents overwhelming the system if inbox has many unread emails
+  # Range: 1-500, Recommended: 50
+  max_emails_per_cycle: 50
+
+  # Path to SQLite database for tracking processed emails
+  # Used to avoid re-processing the same email on every cycle
+  state_db_path: "~/.emailagent/state.db"
+
+  # Days to keep processed email records in database
+  # Older records are automatically cleaned up to prevent unbounded growth
+  # Minimum: 1 day, Recommended: 30 days
+  state_cleanup_days: 30

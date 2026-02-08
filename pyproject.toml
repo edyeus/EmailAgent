@@ -1,0 +1,87 @@
+[project]
+name = "emailagent"
+version = "1.0.0"
+description = "Privacy-first AI email agent for Gmail"
+requires-python = ">=3.9"
+authors = [
+    { name = "Email Agent Contributors" }
+]
+readme = "README.md"
+license = { text = "MIT" }
+
+dependencies = [
+    # Gmail API
+    "google-auth>=2.25.0",
+    "google-auth-oauthlib>=1.2.0",
+    "google-auth-httplib2>=0.2.0",
+    "google-api-python-client>=2.110.0",
+
+    # Ollama client
+    "requests>=2.31.0",
+
+    # Configuration
+    "pyyaml>=6.0.1",
+    "pydantic>=2.5.0",
+
+    # Notifications
+    "plyer>=2.1.0",
+
+    # State management
+    "sqlalchemy>=2.0.23",
+
+    # Utilities
+    "python-dotenv>=1.0.0",
+    "tenacity>=8.2.3",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.3",
+    "pytest-cov>=4.1.0",
+    "pytest-mock>=3.12.0",
+    "black>=23.12.0",
+    "ruff>=0.1.8",
+    "mypy>=1.7.1",
+    "types-requests",
+    "types-pyyaml",
+]
+
+[project.scripts]
+emailagent = "emailagent.__main__:main"
+
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.black]
+line-length = 100
+target-version = ['py39']
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+select = ["E", "F", "W", "I", "N", "UP", "B", "A", "C4", "DTZ", "T10", "ISC", "ICN", "PIE", "PYI", "PT", "RET", "SIM", "ARG", "PTH", "PD", "PGH", "PL", "TRY", "RUF"]
+ignore = ["E501", "TRY003", "PLR0913"]
+
+[tool.mypy]
+python_version = "3.9"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+disallow_incomplete_defs = true
+check_untyped_defs = true
+no_implicit_optional = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+warn_no_return = true
+strict_equality = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = "-v --cov=emailagent --cov-report=term-missing"
